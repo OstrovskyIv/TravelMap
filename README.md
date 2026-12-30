@@ -1,221 +1,135 @@
-Вот подробный и структурированный **README.md** для твоего проекта **TravelMap**, оформленный в стиле профессиональной технической документации.
+# 🌍 TravelMap — Interactive Travel Atlas & Diary
+
+### 🌍 Language / Язык
+
+*Click on a section below to expand it / Нажмите на секцию ниже, чтобы развернуть её*
+
+<details open>
+<summary><strong>[ RU ] РУССКАЯ ВЕРСИЯ — ОБЗОР ПРОЕКТА</strong></summary>
+
+<br>
+
+Полнофункциональное Fullstack веб-приложение для путешественников, объединяющее интерактивную карту мира на **D3.js**, тревел-дневник (альбомы, оценки стран, локальные чаты) и систему геймификации с внутренней экономикой.
+
+🔗 **Live Demo:** [Открыть TravelMap](https://github.io)
 
 ---
 
-# TravelMap — Интерактивный атлас и система учета путешествий
+#### 🛠 Технологический стек
 
-> **TravelMap** — это полнофункциональное веб-приложение для путешественников, объединяющее интерактивную карту мира, элементы геймификации (экономика, игры, магазин) и социальную платформу для обмена опытом.
-
----
-
-## Содержание
-
-1. [Обзор проекта](#1-обзор-проекта)
-2. [Стек технологий](#2-стек-технологий)
-3. [Функциональные возможности](#3-функциональные-возможности)
-4. [Архитектура системы](#4-архитектура-система)
-5. [Структура проекта](#5-структура-проекта)
-6. [База данных](#6-база-данных)
-7. [Frontend — Vue 3 + D3.js Engine](#7-frontend--vue-3--d3js-engine)
-8. [Backend — Node.js REST API](#8-backend--nodejs-rest-api)
-9. [Геймификация и Экономика](#9-геймификация-и-экономика)
-10. [Запуск проекта](#10-запуск-проекта)
-11. [API-справочник](#11-api-справочник)
-12. [Переменные окружения](#12-переменные-окружения)
+* **Frontend:** Vue 3 (Composition API), TypeScript, Pinia (+ Persisted State), Tailwind CSS v4, Vue Router
+* **Map Engine:** D3.js (проекция Меркатора, рендеринг GeoJSON, плавный зум, fly-to навигация, расчёт дистанции по формуле гаверсинусов)
+* **Architecture:** Feature-Sliced Design (FSD)
+* **Backend:** Node.js, Express 5, TypeScript
+* **Database & Auth:** PostgreSQL, JWT, bcryptjs, Multer, Sharp, Nodemailer
 
 ---
 
-## 1. Обзор проекта
+#### ✨ Ключевая функциональность
 
-**TravelMap** превращает изучение географии и фиксацию своих поездок в увлекательный процесс. Сердце приложения — кастомный движок карты на D3.js, позволяющий бесшовно переключаться между визуальными стилями (от классического цифрового до «деревянного» крафтового). Приложение включает систему регистрации «цифровой личности» пилота, накопление миль (кредитов) и социальное взаимодействие через локальные чаты стран.
-
----
-
-## 2. Стек технологий
-
-| Слой | Технология | Описание |
-|---|---|---|
-| **Frontend** | Vue 3 (Composition API) | Основной фреймворк |
-| **Map Engine** | D3.js | Визуализация GeoJSON, зум, проекция Меркатора |
-| **State Management** | Pinia + Persistence | Хранение состояния пользователя и карты |
-| **Styling** | Tailwind CSS 4.0 | Современная верстка и темизация |
-| **Architecture** | FSD (Feature-Sliced Design) | Модульная методология фронтенда |
-| **Backend** | Node.js + Express | Серверная логика |
-| **Database** | PostgreSQL | Реляционное хранилище данных |
-| **Auth** | JWT + Bcrypt | Защита данных и паролей |
-| **Tooling** | Vite, TypeScript | Сборка и типизация |
+* **Кастомный движок карты (`MapRenderer.ts`):** отрисовка стран по GeoJSON, динамическая смена визуальных тем (`Classic Luxury`, `Woodcraft 3D`, `Vintage Atlas`) через CSS-переменные, построение маршрутов с подсчётом расстояния в км.
+* **Тревел-дневник и прогресс:** разблокировка посещённых стран и городов с цветовой градацией прогресса на карте, оценка локаций по 4 критериям, локальные чаты с ответами и реакциями, фотоальбомы.
+* **Геймификация и экономика:** внутренняя валюта `Credits (CR)`, мини-игра «Угадай флаг», магазин визуальных тем и кастомизации профиля, VIP-статус и глобальные лидерборды.
 
 ---
 
-## 3. Функциональные возможности
+#### 📂 Структура проекта
 
-### 🗺 Интерактивная карта
-- **Визуализация:** Отрисовка границ стран через GeoJSON.
-- **Темизация:** Динамическая смена стилей (Classic, Wooden, Vintage) с полным изменением UI-переменных.
-- **Навигация:** Плавный зум, вращение проекции, "Fly-to" эффект при выборе страны.
-- **Инструменты:** Построение маршрутов между странами, измерение дистанции, управление подписями.
-
-### 🎮 Геймификация и Магазин
-- **Progress Tracking:** Разблокировка стран и городов (отметка посещенных мест).
-- **Мини-игры:** "Guess the Flag" — викторина по флагам стран для заработка кредитов.
-- **Shop:** Покупка визуальных тем, уникальных иконок и аксессуаров (шляп) для профиля.
-- **Система VIP:** Расширенные лимиты на альбомы и эксклюзивный доступ к чатам.
-
-### 💬 Социальные функции
-- **Public Chats:** Локальный чат для каждой страны/города.
-- **Memory Albums:** Создание персональных фотоальбомов, привязанных к локациям.
-- **Рейтинги:** Оценка стран по 4 критериям: интерес, чистота, люди, доступность.
-
----
-
-## 4. Архитектура системы
-
-```mermaid
-graph TD
-    User((Пользователь)) --> VueApp[Frontend: Vue 3 / FSD]
-    VueApp --> D3Engine[D3.js Map Renderer]
-    VueApp --> PiniaStore[Pinia Stores: User, Map, UI]
-    PiniaStore --> API[Axios / Fetch API]
-    API --> Express[Backend: Express.js]
-    Express --> Auth[JWT Auth Middleware]
-    Express --> DB[(PostgreSQL)]
-    D3Engine --> GeoJSON[Public Data: custom.geo.json]
-```
-
----
-
-## 5. Структура проекта
-
-Проект организован по методологии **Feature-Sliced Design (FSD)**:
-
-```
+```text
 TravelMap/
-├── frontend/               # Клиентская часть
-│   ├── src/
-│   │   ├── app/            # Провайдеры, стили, инициализация
-│   │   ├── pages/          # Страницы (Index, Shop, Settings, Profile)
-│   │   ├── widgets/        # Крупные блоки (Sidebar, Console, MapTools)
-│   │   ├── features/       # Логика (Auth, LangSwitcher, Games)
-│   │   ├── entities/       # Бизнес-сущности (User, Country, MapTheme)
-│   │   └── shared/         # UI-kit, API, MapEngine Core
-│   └── public/data/        # Гео-данные (GeoJSON)
-├── backend/                # Серверная часть
-│   ├── src/
-│   │   ├── modules/        # Модули (Auth, Economy, Map, Users)
-│   │   ├── shared/         # DB Connection, Middleware
-│   │   └── server.ts       # Express App Entry
-│   └── package.json
-└── README.md
+├── frontend/src/
+│   ├── app/        # Провайдеры (Pinia, Router), глобальные стили и layout
+│   ├── pages/      # Страницы (Атлас, Магазин, Лидерборд, Профиль, Настройки)
+│   ├── widgets/    # Сайдбар, консоль администратора, инструменты карты, поиск
+│   ├── features/   # Авторизация, мини-игра «Угадай флаг», переключатель языка
+│   ├── entities/   # Движок карты D3.js, темы, данные стран и городов, сторы
+│   └── shared/     # UI-компоненты, API-клиент, утилиты
+└── backend/src/
+    ├── modules/    # Модули REST API (auth, users, map, economy)
+    ├── shared/     # Подключение к PostgreSQL и JWT middleware
+    └── server.ts   # Точка входа Express-сервера
 ```
 
 ---
 
-## 6. База данных
+#### 🚀 Локальный запуск
 
-Проект использует **PostgreSQL**. Схема нормализована для хранения прогресса и инвентаря.
-
-### Основные таблицы:
-
-- `users`: Хранит профиль, хэш пароля и баланс.
-- `user_inventory`: Купленные предметы (темы, шляпы, эмодзи).
-- `unlocked_countries`: Список открытых стран для каждого пользователя.
-- `visited_cities`: Посещенные города внутри стран.
-- `country_ratings`: Пользовательские оценки локаций.
-- `posts`: Сообщения в чатах и альбомы.
-
-*(Полный SQL-скрипт инициализации доступен в `backend/src/shared/db/init.sql`)*
-
----
-
-## 7. Frontend — Vue 3 + D3.js Engine
-
-### Движок карты (`MapRenderer.ts`)
-Использует проекцию Меркатора. Особенности:
-- **Кэширование:** Рендеринг через `join` для оптимизации производительности.
-- **Интерактив:** Реализована кастомная логика вращения (rotation) и центрирования.
-- **Слои:** Отдельные слои для границ стран, меток (Labels) и линий маршрутов.
-
-### Темизация (`themeMapper.ts`)
-Система тем позволяет менять не только цвета карты, но и весь интерфейс через CSS-переменные:
-```typescript
-// Пример классической темы
---bg-main: #0c0c0e;
---ui-accent: #fbbf24;
---map-border: #fbbf24;
-```
-
----
-
-## 8. Backend — Node.js REST API
-
-Сервер построен на модульной архитектуре:
-
-- **Auth Module:** JWT-аутентификация с 30-дневным сроком действия токена.
-- **Map Module:** Обработка прогресса (открытие стран, сохранение рейтингов).
-- **Economy Module:** Логика транзакций при покупке в магазине и начислении наград.
-- **Middleware:** `protect` блокирует неавторизованные запросы к API.
-
----
-
-## 9. Геймификация и Экономика
-
-Приложение использует внутреннюю валюту — **Credits (CR)**.
-1. **Заработок:** Мини-игра "Guess the Flag" (+50 CR за верный ответ).
-2. **Траты:**
-    - Разблокировка страны на карте.
-    - Покупка визуальных стилей (например, Wooden Theme — 1000 CR).
-    - Кастомизация профиля (эмодзи и шляпы).
-
----
-
-## 10. Запуск проекта
-
-### Backend
 ```bash
+# 1. Запуск Backend
 cd backend
 npm install
-# Настройте .env (DB_USER, DB_PASSWORD и др.)
+# Создайте .env (PORT, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME, JWT_SECRET)
 npm run dev
-```
 
-### Frontend
-```bash
-cd frontend
+# 2. Запуск Frontend
+cd ../frontend
 npm install
 npm run dev
 ```
 
----
+</details>
 
-## 11. API-справочник (Основные эндпоинты)
+<details>
+<summary><strong>[ US ] ENGLISH VERSION — PROJECT OVERVIEW</strong></summary>
 
-### Auth
-- `POST /api/auth/register` — регистрация.
-- `POST /api/auth/login` — вход.
+<br>
 
-### Map & Progress
-- `GET /api/map/progress` — получить список открытых стран и городов.
-- `POST /api/map/unlock` — разблокировать страну.
-- `POST /api/map/rating` — выставить оценку стране.
+A full-stack web application for travelers combining a custom **D3.js** interactive world map, a personal travel diary (location ratings, local chats, photo albums), and a gamified economy system.
 
-### Economy
-- `POST /api/economy/buy` — покупка предмета из магазина.
-- `POST /api/economy/reward` — начисление награды за игру.
+🔗 **Live Demo:** [Open TravelMap](https://github.io)
 
 ---
 
-## 12. Переменные окружения (`.env`)
+#### 🛠 Tech Stack
 
-```env
-PORT=5050
-DB_USER=your_user
-DB_PASSWORD=your_password
-DB_HOST=localhost
-DB_PORT=5432
-DB_NAME=travelmap
-JWT_SECRET=your_ultra_secret_key
+* **Frontend:** Vue 3 (Composition API), TypeScript, Pinia (+ Persisted State), Tailwind CSS v4, Vue Router
+* **Map Engine:** D3.js (Mercator projection, GeoJSON rendering, smooth zoom, fly-to camera transitions, Haversine distance calculation)
+* **Architecture:** Feature-Sliced Design (FSD)
+* **Backend:** Node.js, Express 5, TypeScript
+* **Database & Auth:** PostgreSQL, JWT, bcryptjs, Multer, Sharp, Nodemailer
+
+---
+
+#### ✨ Key Features
+
+* **Custom D3.js Map Engine (`MapRenderer.ts`):** GeoJSON country rendering, dynamic theme switching (`Classic Luxury`, `Woodcraft 3D`, `Vintage Atlas`) powered by CSS variables, and multi-point route builder with distance calculation.
+* **Travel Diary & Progress Tracking:** country and city unlocking with dynamic progress color scales, 4-criteria location ratings, real-time country discussions with replies and reactions, and memory albums.
+* **Gamification & Economy:** in-app `Credits (CR)` currency, "Guess the Flag" mini-game, theme and profile customization shop, VIP access, and global leaderboards.
+
+---
+
+#### 📂 Project Structure
+
+```text
+TravelMap/
+├── frontend/src/
+│   ├── app/        # Providers (Pinia, Router), global styles, and root layout
+│   ├── pages/      # Views (Atlas, Shop, Leaderboard, Profile, Settings)
+│   ├── widgets/    # Sidebar, admin console, map tools, search dock
+│   ├── features/   # Auth flow, "Guess the Flag" game, language switcher
+│   ├── entities/   # D3.js map engine, visual themes, country/city datasets, stores
+│   └── shared/     # UI kit, API layer, helpers
+└── backend/src/
+    ├── modules/    # REST API modules (auth, users, map, economy)
+    ├── shared/     # PostgreSQL connection and JWT middleware
+    └── server.ts   # Express server entry point
 ```
 
 ---
 
-*Разработано в рамках проекта TravelMap Atlas.*
+#### 🚀 Local Setup
+
+```bash
+# 1. Start Backend
+cd backend
+npm install
+# Configure .env (PORT, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT, DB_NAME, JWT_SECRET)
+npm run dev
+
+# 2. Start Frontend
+cd ../frontend
+npm install
+npm run dev
+```
+
+</details>
