@@ -76,7 +76,7 @@ npm run dev
 
 A full-stack web application for travelers combining a custom **D3.js** interactive world map, a personal travel diary (location ratings, local chats, photo albums), and a gamified economy system.
 
-🔗 **Live Demo:** [Open TravelMap](https://github.io)
+🔗 **Live Demo:** [Open TravelMap (only the frontend is deployed)]([https://github.io](https://ostrovskyiv.github.io/TravelMap/))
 
 ---
 
